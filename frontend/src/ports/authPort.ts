@@ -1,7 +1,8 @@
-import type { Player, LoginResponse, UpdateProfileRequest, ChangePasswordRequest } from '../domain/auth/types';
+import type { Player, LoginResponse, UpdateProfileRequest, ChangePasswordRequest, GoogleSignInResult } from '../domain/auth/types';
 
 export interface AuthPort {
   login(login: string, password: string): Promise<LoginResponse | undefined>;
+  signInWithGoogle(credential: string, username?: string, phone?: string): Promise<GoogleSignInResult>;
   createProfile(
     name: string,
     phone: string,

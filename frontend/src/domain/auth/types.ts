@@ -26,6 +26,10 @@ export interface UpdateProfileRequest {
   username: string;
 }
 
+export type GoogleSignInResult =
+  | { kind: 'session'; session: LoginResponse }
+  | { kind: 'username_required'; name: string; email: string };
+
 export interface ChangePasswordRequest {
   current_password: string;
   new_password: string;

@@ -11,8 +11,8 @@ import (
 )
 
 const createPlayer = `-- name: CreatePlayer :one
-INSERT INTO players (name, phone, email, username, password_digest, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
+INSERT INTO players (name, phone, email, username, password_digest, google_sub, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())
 RETURNING id, name, phone, email, username
 `
 
@@ -22,6 +22,7 @@ type CreatePlayerParams struct {
 	Email          sql.NullString
 	Username       sql.NullString
 	PasswordDigest sql.NullString
+	GoogleSub      sql.NullString
 }
 
 type CreatePlayerRow struct {
@@ -39,6 +40,7 @@ func (q *Queries) CreatePlayer(ctx context.Context, arg CreatePlayerParams) (Cre
 		arg.Email,
 		arg.Username,
 		arg.PasswordDigest,
+		arg.GoogleSub,
 	)
 	var i CreatePlayerRow
 	err := row.Scan(
@@ -52,7 +54,7 @@ func (q *Queries) CreatePlayer(ctx context.Context, arg CreatePlayerParams) (Cre
 }
 
 const getPlayerByEmail = `-- name: GetPlayerByEmail :one
-SELECT id, name, phone, email, username, password_digest, token_version
+SELECT id, name, phone, email, username, password_digest, token_version, google_sub
 FROM players
 WHERE email = $1
 `
@@ -65,6 +67,7 @@ type GetPlayerByEmailRow struct {
 	Username       sql.NullString
 	PasswordDigest sql.NullString
 	TokenVersion   int32
+	GoogleSub      sql.NullString
 }
 
 func (q *Queries) GetPlayerByEmail(ctx context.Context, email sql.NullString) (GetPlayerByEmailRow, error) {
@@ -78,6 +81,40 @@ func (q *Queries) GetPlayerByEmail(ctx context.Context, email sql.NullString) (G
 		&i.Username,
 		&i.PasswordDigest,
 		&i.TokenVersion,
+		&i.GoogleSub,
+	)
+	return i, err
+}
+
+const getPlayerByGoogleSub = `-- name: GetPlayerByGoogleSub :one
+SELECT id, name, phone, email, username, password_digest, token_version, google_sub
+FROM players
+WHERE google_sub = $1
+`
+
+type GetPlayerByGoogleSubRow struct {
+	ID             int64
+	Name           sql.NullString
+	Phone          sql.NullString
+	Email          sql.NullString
+	Username       sql.NullString
+	PasswordDigest sql.NullString
+	TokenVersion   int32
+	GoogleSub      sql.NullString
+}
+
+func (q *Queries) GetPlayerByGoogleSub(ctx context.Context, googleSub sql.NullString) (GetPlayerByGoogleSubRow, error) {
+	row := q.db.QueryRowContext(ctx, getPlayerByGoogleSub, googleSub)
+	var i GetPlayerByGoogleSubRow
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Phone,
+		&i.Email,
+		&i.Username,
+		&i.PasswordDigest,
+		&i.TokenVersion,
+		&i.GoogleSub,
 	)
 	return i, err
 }
@@ -164,6 +201,21 @@ func (q *Queries) GetPlayerTokenVersion(ctx context.Context, id int64) (int32, e
 	var token_version int32
 	err := row.Scan(&token_version)
 	return token_version, err
+}
+
+const linkPlayerGoogleSub = `-- name: LinkPlayerGoogleSub :execresult
+UPDATE players
+SET google_sub = $2, updated_at = NOW()
+WHERE id = $1 AND google_sub IS NULL
+`
+
+type LinkPlayerGoogleSubParams struct {
+	ID        int64
+	GoogleSub sql.NullString
+}
+
+func (q *Queries) LinkPlayerGoogleSub(ctx context.Context, arg LinkPlayerGoogleSubParams) (sql.Result, error) {
+	return q.db.ExecContext(ctx, linkPlayerGoogleSub, arg.ID, arg.GoogleSub)
 }
 
 const listPlayers = `-- name: ListPlayers :many

@@ -61,7 +61,43 @@ func (r *PlayerRepo) GetByEmail(ctx context.Context, email string) (*entity.Play
 		Username:       row.Username.String,
 		PasswordDigest: row.PasswordDigest.String,
 		TokenVersion:   row.TokenVersion,
+		GoogleSub:      row.GoogleSub.String,
 	}, nil
+}
+
+func (r *PlayerRepo) GetByGoogleSub(ctx context.Context, sub string) (*entity.Player, error) {
+	row, err := r.q.GetPlayerByGoogleSub(ctx, sql.NullString{String: sub, Valid: sub != ""})
+	if err != nil {
+		return nil, err
+	}
+	return &entity.Player{
+		ID:             row.ID,
+		Name:           row.Name.String,
+		Phone:          row.Phone.String,
+		Email:          row.Email.String,
+		Username:       row.Username.String,
+		PasswordDigest: row.PasswordDigest.String,
+		TokenVersion:   row.TokenVersion,
+		GoogleSub:      row.GoogleSub.String,
+	}, nil
+}
+
+func (r *PlayerRepo) LinkGoogleSub(ctx context.Context, playerID int64, sub string) error {
+	res, err := r.q.LinkPlayerGoogleSub(ctx, sqlcgen.LinkPlayerGoogleSubParams{
+		ID:        playerID,
+		GoogleSub: sql.NullString{String: sub, Valid: sub != ""},
+	})
+	if err != nil {
+		return err
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n == 0 {
+		return sql.ErrNoRows
+	}
+	return nil
 }
 
 func (r *PlayerRepo) GetByUsername(ctx context.Context, username string) (*entity.Player, error) {
@@ -86,7 +122,8 @@ func (r *PlayerRepo) Create(ctx context.Context, p entity.Player) (*entity.Playe
 		Phone:          sql.NullString{String: p.Phone, Valid: true},
 		Email:          sql.NullString{String: p.Email, Valid: true},
 		Username:       sql.NullString{String: p.Username, Valid: true},
-		PasswordDigest: sql.NullString{String: p.PasswordDigest, Valid: true},
+		PasswordDigest: sql.NullString{String: p.PasswordDigest, Valid: p.PasswordDigest != ""},
+		GoogleSub:      sql.NullString{String: p.GoogleSub, Valid: p.GoogleSub != ""},
 	})
 	if err != nil {
 		return nil, err

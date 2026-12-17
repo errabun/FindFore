@@ -17,6 +17,7 @@ import (
 	"github.com/ericrabun/findfore-go/internal/application/friends"
 	"github.com/ericrabun/findfore-go/internal/auth"
 	"github.com/ericrabun/findfore-go/internal/domain/entity"
+	"github.com/ericrabun/findfore-go/internal/domain/port"
 )
 
 const testJWTSecret = "phase4-test-secret"
@@ -110,6 +111,9 @@ type stubSessions struct{}
 
 func (stubSessions) Login(context.Context, string, string) (*entity.PlayerWithDetails, string, error) {
 	return nil, "", errors.New("unused")
+}
+func (stubSessions) LoginWithGoogle(context.Context, string, string, string) (*port.GoogleSignInResult, error) {
+	return nil, errors.New("unused")
 }
 
 type stubCourses struct{}

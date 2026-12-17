@@ -8,6 +8,7 @@ import (
 
 	httphandler "github.com/ericrabun/findfore-go/internal/adapter/inbound/http"
 	"github.com/ericrabun/findfore-go/internal/adapter/outbound/golfcourseapi"
+	"github.com/ericrabun/findfore-go/internal/adapter/outbound/googleid"
 	"github.com/ericrabun/findfore-go/internal/adapter/outbound/lightspeed"
 	"github.com/ericrabun/findfore-go/internal/adapter/outbound/postgres"
 	"github.com/ericrabun/findfore-go/internal/adapter/outbound/postgres/sqlcgen"
@@ -60,7 +61,7 @@ func main() {
 	bookingSvc := booking.NewService(teeTimeRepo, reservationRepo, courseRepo, playerRepo, bookingProvider)
 
 	playerSvc := players.NewService(playerRepo, friendshipRepo)
-	sessionSvc := sessions.NewService(playerRepo, friendshipRepo, cfg.JWTSecret)
+	sessionSvc := sessions.NewService(playerRepo, friendshipRepo, cfg.JWTSecret, googleid.NewVerifier(os.Getenv("GOOGLE_CLIENT_ID")))
 	courseSvc := courses.NewService(courseRepo, golfCourseClient)
 	friendshipSvc := friends.NewService(friendshipRepo, playerSvc)
 	groupRepo := postgres.NewGroupRepo(queries, db)

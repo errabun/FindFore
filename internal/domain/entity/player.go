@@ -8,6 +8,7 @@ type Player struct {
 	Username       string
 	PasswordDigest string
 	TokenVersion   int32
+	GoogleSub      string
 }
 
 type PlayerWithDetails struct {

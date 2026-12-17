@@ -32,6 +32,10 @@ func (s *Service) Login(ctx context.Context, login, password string) (*entity.Pl
 		return nil, "", fmt.Errorf("invalid email/username or password")
 	}
 
+	return s.issueSession(ctx, player)
+}
+
+func (s *Service) issueSession(ctx context.Context, player *entity.Player) (*entity.PlayerWithDetails, string, error) {
 	token, err := auth.GenerateToken(player.ID, player.TokenVersion, s.jwtSecret)
 	if err != nil {
 		return nil, "", fmt.Errorf("generate token: %w", err)

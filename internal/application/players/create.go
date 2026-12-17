@@ -16,9 +16,6 @@ func (s *Service) Create(ctx context.Context, name, phone, email, username, pass
 	if name == "" {
 		return nil, &apperr.ValidationError{Message: "Name can't be blank"}
 	}
-	if phone == "" {
-		return nil, &apperr.ValidationError{Message: "Phone can't be blank"}
-	}
 	if email == "" {
 		return nil, &apperr.ValidationError{Message: "Email can't be blank"}
 	}

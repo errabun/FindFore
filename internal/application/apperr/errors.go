@@ -9,3 +9,13 @@ type ValidationError struct {
 func (e *ValidationError) Error() string {
 	return e.Message
 }
+
+// UsernameRequired means a verified Google account is new and still needs a FindFore handle.
+type UsernameRequired struct {
+	Name  string
+	Email string
+}
+
+func (e *UsernameRequired) Error() string {
+	return "Choose a username"
+}

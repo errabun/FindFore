@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { Player, UpdateProfileRequest, ChangePasswordRequest } from '../domain/auth/types';
+import type { Player, LoginResponse, UpdateProfileRequest, ChangePasswordRequest } from '../domain/auth/types';
 import { authAdapter } from '../adapters/api/authAdapter';
 import { ApiError, setUnauthorizedHandler } from '../adapters/api/httpClient';
 import {
@@ -63,6 +63,14 @@ export function useAuth() {
 
   const clearLoginError = useCallback(() => setLoginError(''), []);
 
+  const startSession = useCallback((data: LoginResponse) => {
+    setHostPlayer(data.id);
+    if (data.token) {
+      setToken(data.token);
+    }
+    touchActivity();
+  }, []);
+
   // Load community players only when authenticated (endpoint requires JWT).
   useEffect(() => {
     if (!hostPlayer) {
@@ -108,6 +116,7 @@ export function useAuth() {
     loginError,
     allPlayers,
     validateLogin,
+    startSession,
     logout,
     clearLoginError,
     updateProfile,

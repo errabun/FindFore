@@ -22,6 +22,10 @@ body {
   overflow: hidden;
 }
 
+#root.ff-landing {
+  grid-template-rows: 1fr;
+}
+
 .ff-main-content {
   overflow-y: auto;
 }

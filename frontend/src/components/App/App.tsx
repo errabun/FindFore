@@ -3,6 +3,7 @@ import Dashboard from '../Dashboard/Dashboard';
 import PlayerList from '../PlayerList/PlayerList';
 import Login from '../Login/Login';
 import CreateProfile from '../CreateProfile/CreateProfile';
+import Landing from '../Landing/Landing';
 import EventForm from '../EventForm/EventForm';
 import EditTeeTime from '../EditTeeTime/EditTeeTime';
 import Profile from '../Profile/Profile';
@@ -23,7 +24,7 @@ import { useScreenWidth } from '../../hooks/useScreenWidth';
 import type { Event, Friend } from '../../types';
 
 function App() {
-  const { hostPlayer, loginError, allPlayers, validateLogin, logout, clearLoginError, updateProfile, changePassword } = useAuth();
+  const { hostPlayer, loginError, allPlayers, validateLogin, startSession, logout, clearLoginError, updateProfile, changePassword } = useAuth();
   const { events, friendsEvents, groupJoinableEvents, updateInvite, cancelCommitment, joinTeeTime, refreshEvents } = useTeeTimes(hostPlayer);
   const {
     friends,
@@ -50,6 +51,16 @@ function App() {
       <main className="ff-main-content">
       <Routes>
         <Route
+          path='/'
+          element={
+            hostPlayer ? (
+              <Navigate to='/dashboard' replace />
+            ) : (
+              <Landing onSession={startSession} />
+            )
+          }
+        />
+        <Route
           path='/login'
           element={
             hostPlayer ? (
@@ -65,7 +76,13 @@ function App() {
         />
         <Route
           path='/create-profile'
-          element={<CreateProfile />}
+          element={
+            hostPlayer ? (
+              <Navigate to='/dashboard' replace />
+            ) : (
+              <CreateProfile onSession={startSession} />
+            )
+          }
         />
         <Route
           path='/dashboard'

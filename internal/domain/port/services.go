@@ -15,8 +15,30 @@ type PlayerService interface {
 	ChangePassword(ctx context.Context, callerID int64, currentPassword, newPassword, passwordConfirmation string) error
 }
 
+// GoogleSignInResult is a session, or a prompt to choose a username for a new Google account.
+type GoogleSignInResult struct {
+	Player *entity.PlayerWithDetails
+	Token  string
+	Name   string
+	Email  string
+}
+
 type SessionService interface {
 	Login(ctx context.Context, login, password string) (*entity.PlayerWithDetails, string, error)
+	LoginWithGoogle(ctx context.Context, idToken, username, phone string) (*GoogleSignInResult, error)
+}
+
+// GoogleIdentity is the verified profile from a Google ID token.
+type GoogleIdentity struct {
+	Sub           string
+	Email         string
+	Name          string
+	EmailVerified bool
+}
+
+// GoogleVerifier checks a Google ID token and returns the account it belongs to.
+type GoogleVerifier interface {
+	Verify(ctx context.Context, idToken string) (GoogleIdentity, error)
 }
 
 type CourseService interface {

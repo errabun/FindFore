@@ -4,6 +4,8 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm ci
 COPY frontend/ ./
+ARG VITE_GOOGLE_OAUTH_KEY=""
+ENV VITE_GOOGLE_OAUTH_KEY=$VITE_GOOGLE_OAUTH_KEY
 RUN npm run build
 
 # Stage 2: Build Go binary

@@ -28,6 +28,7 @@ func NewRouter(h *Handler, jwtSecret string, tokenVersions mw.TokenVersionLookup
 		r.Group(func(r chi.Router) {
 			r.Use(mw.AuthOptional(jwtSecret))
 			r.With(loginLimiter.Middleware).Post("/sessions", h.CreateSession)
+			r.With(loginLimiter.Middleware).Post("/sessions/google", h.CreateGoogleSession)
 			r.Post("/players", h.CreatePlayer)
 			r.Get("/courses", h.ListCourses)
 			r.Get("/courses/search", h.SearchCourses)

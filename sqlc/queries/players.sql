@@ -9,9 +9,14 @@ FROM players
 WHERE id = $1;
 
 -- name: GetPlayerByEmail :one
-SELECT id, name, phone, email, username, password_digest, token_version
+SELECT id, name, phone, email, username, password_digest, token_version, google_sub
 FROM players
 WHERE email = $1;
+
+-- name: GetPlayerByGoogleSub :one
+SELECT id, name, phone, email, username, password_digest, token_version, google_sub
+FROM players
+WHERE google_sub = $1;
 
 -- name: GetPlayerByUsername :one
 SELECT id, name, phone, email, username, password_digest, token_version
@@ -24,9 +29,14 @@ FROM players
 WHERE id = $1;
 
 -- name: CreatePlayer :one
-INSERT INTO players (name, phone, email, username, password_digest, created_at, updated_at)
-VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
+INSERT INTO players (name, phone, email, username, password_digest, google_sub, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, NOW(), NOW())
 RETURNING id, name, phone, email, username;
+
+-- name: LinkPlayerGoogleSub :execresult
+UPDATE players
+SET google_sub = $2, updated_at = NOW()
+WHERE id = $1 AND google_sub IS NULL;
 
 -- name: UpdatePlayer :one
 UPDATE players

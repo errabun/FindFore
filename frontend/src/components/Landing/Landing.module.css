@@ -1,0 +1,258 @@
+.page {
+  background: var(--mantine-color-sand-0);
+  color: var(--mantine-color-forest-9);
+}
+
+.nav {
+  background: var(--mantine-color-forest-9);
+  color: var(--mantine-color-sand-0);
+  padding-block: 14px;
+}
+
+.hero {
+  display: grid;
+  background: var(--mantine-color-forest-9);
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  padding: 36px 24px 48px;
+  background: var(--mantine-color-forest-9);
+  color: var(--mantine-color-sand-0);
+}
+
+.copyInner {
+  width: min(540px, 100%);
+}
+
+.kicker {
+  color: var(--mantine-color-sand-4);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.heroTitle {
+  margin: 12px 0 0;
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.8rem, 6vw, 4.75rem);
+  line-height: 0.96;
+  color: var(--mantine-color-sand-0);
+}
+
+.heroAccent {
+  display: block;
+  color: var(--mantine-color-sand-4);
+}
+
+.lede {
+  margin-top: 18px;
+  max-width: 38rem;
+  color: var(--mantine-color-sand-1);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.actions {
+  margin-top: 28px;
+}
+
+.visual {
+  position: relative;
+  min-height: 0;
+  order: -1;
+}
+
+.golferFrame {
+  position: relative;
+  height: clamp(300px, 68vw, 480px);
+}
+
+.golfer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 28%;
+}
+
+.spot {
+  position: relative;
+  z-index: 1;
+  margin: -52px 16px 20px;
+  background: var(--mantine-color-sand-0);
+  color: var(--mantine-color-forest-9);
+  border-radius: 18px;
+  box-shadow: var(--mantine-shadow-xl);
+}
+
+.spotLabel {
+  color: var(--mantine-color-sand-7);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.player {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mantine-color-forest-1);
+  color: var(--mantine-color-forest-9);
+  font-weight: 700;
+}
+
+.openSpot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mantine-color-forest-8);
+  border: 1.5px dashed var(--mantine-color-sand-5);
+  font-weight: 700;
+}
+
+.section.section {
+  padding-block: 56px;
+  padding-inline: 24px;
+}
+
+.closeTitle {
+  margin: 0;
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.02;
+  color: var(--mantine-color-sand-0);
+}
+
+.sectionTitle {
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  color: var(--mantine-color-forest-9);
+}
+
+.stepNum {
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--mantine-color-forest-6);
+}
+
+.benefit {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.benefitIcon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mantine-color-forest-1);
+  color: var(--mantine-color-forest-8);
+}
+
+.close {
+  display: flex;
+  flex-direction: column;
+  background: var(--mantine-color-forest-9);
+  color: var(--mantine-color-sand-0);
+}
+
+.closeCopy {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 48px 24px;
+}
+
+.closePhoto {
+  margin: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 280px;
+  order: -1;
+}
+
+.closePhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+@media (min-width: 48em) {
+  .close {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 420px;
+  }
+
+  .closeCopy {
+    padding: 56px 40px 56px 5vw;
+  }
+
+  .closePhoto {
+    order: 0;
+    min-height: 100%;
+  }
+}
+
+@media (min-width: 62em) {
+  .hero {
+    grid-template-columns: minmax(320px, 1.05fr) minmax(300px, 0.95fr);
+    min-height: calc(100dvh - 68px);
+  }
+
+  .copy {
+    padding: 48px 48px 48px 7vw;
+  }
+
+  .copyInner {
+    margin-left: auto;
+  }
+
+  .visual {
+    min-height: 100%;
+    order: 0;
+  }
+
+  .golferFrame {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .spot {
+    position: absolute;
+    left: 24px;
+    right: auto;
+    bottom: 24px;
+    width: min(340px, calc(100% - 48px));
+    margin: 0;
+  }
+
+  .closeCopy {
+    padding: 64px 56px 64px 7vw;
+  }
+}

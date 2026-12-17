@@ -100,6 +100,7 @@ type Player struct {
 	CreatedAt      time.Time
 	UpdatedAt      time.Time
 	TokenVersion   int32
+	GoogleSub      sql.NullString
 }
 
 type PlayerEvent struct {

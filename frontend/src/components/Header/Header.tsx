@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Burger, Anchor, Group, Drawer, Stack, UnstyledButton, Button } from '@mantine/core';
 import { GiGolfTee } from 'react-icons/gi';
@@ -14,6 +14,17 @@ const Header = ({ screenWidth, isLoggedIn, onLogout }: HeaderProps) => {
   const [mobileNav, setMobileNav] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const isLanding = !isLoggedIn && location.pathname === '/';
+  document.getElementById('root')?.classList.toggle('ff-landing', isLanding);
+
+  useEffect(() => {
+    return () => document.getElementById('root')?.classList.remove('ff-landing');
+  }, []);
+
+  if (isLanding) {
+    return null;
+  }
 
   const handleLogout = () => {
     onLogout();

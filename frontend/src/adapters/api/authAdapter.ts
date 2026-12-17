@@ -1,4 +1,4 @@
-import type { Player, LoginResponse, UpdateProfileRequest, ChangePasswordRequest } from '../../domain/auth/types';
+import type { Player, LoginResponse, UpdateProfileRequest, ChangePasswordRequest, GoogleSignInResult } from '../../domain/auth/types';
 import type { AuthPort } from '../../ports/authPort';
 import { endpoints, request, requestVoid, requestPublic, ApiError } from './httpClient';
 
@@ -15,6 +15,32 @@ export const authAdapter: AuthPort = {
       }
       return undefined;
     }
+  },
+
+  async signInWithGoogle(credential: string, username = '', phone = ''): Promise<GoogleSignInResult> {
+    const resp = await fetch(endpoints.googleSession, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential, username, phone }),
+    });
+    let body: {
+      errors?: Array<{ code?: string; message?: string }>;
+      name?: string;
+      email?: string;
+    } = {};
+    try {
+      body = await resp.json();
+    } catch {
+      body = {};
+    }
+    if (resp.status === 422 && body.errors?.[0]?.code === 'username_required') {
+      return { kind: 'username_required', name: body.name ?? '', email: body.email ?? '' };
+    }
+    if (!resp.ok) {
+      const first = body.errors?.[0];
+      throw new ApiError(resp.status, first?.code ?? 'request_failed', first?.message ?? 'Google sign-in failed');
+    }
+    return { kind: 'session', session: body as LoginResponse };
   },
 
   createProfile(

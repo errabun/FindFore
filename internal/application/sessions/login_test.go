@@ -118,6 +118,25 @@ func (r *fakePlayerRepo) GetTokenVersion(_ context.Context, id int64) (int32, er
 	return p.TokenVersion, nil
 }
 
+func (r *fakePlayerRepo) GetByGoogleSub(_ context.Context, sub string) (*entity.Player, error) {
+	for _, p := range r.byID {
+		if p.GoogleSub == sub {
+			cp := *p
+			return &cp, nil
+		}
+	}
+	return nil, sql.ErrNoRows
+}
+
+func (r *fakePlayerRepo) LinkGoogleSub(_ context.Context, playerID int64, sub string) error {
+	p, ok := r.byID[playerID]
+	if !ok || p.GoogleSub != "" {
+		return sql.ErrNoRows
+	}
+	p.GoogleSub = sub
+	return nil
+}
+
 func (r *fakePlayerRepo) ListIDsExcept(_ context.Context, excludeID int64) ([]int64, error) {
 	var ids []int64
 	for id := range r.byID {
@@ -127,7 +146,6 @@ func (r *fakePlayerRepo) ListIDsExcept(_ context.Context, excludeID int64) ([]in
 	}
 	return ids, nil
 }
-
 
 type fakeFriendshipRepo struct {
 	nextID int64
@@ -241,11 +259,10 @@ func (r *fakeFriendshipRepo) ListAcceptedEventIDs(_ context.Context, _ int64) ([
 	return nil, nil
 }
 
-
 func TestSessionLoginSuccess(t *testing.T) {
 	players := newFakePlayerRepo()
 	friends := newFakeFriendshipRepo()
-	svc := sessions.NewService(players, friends, "test-secret")
+	svc := sessions.NewService(players, friends, "test-secret", nil)
 
 	hash, err := auth.HashPassword("password1")
 	require.NoError(t, err)
@@ -274,7 +291,7 @@ func TestSessionLoginSuccess(t *testing.T) {
 
 func TestSessionLoginRejectsBadPassword(t *testing.T) {
 	players := newFakePlayerRepo()
-	svc := sessions.NewService(players, newFakeFriendshipRepo(), "test-secret")
+	svc := sessions.NewService(players, newFakeFriendshipRepo(), "test-secret", nil)
 
 	hash, err := auth.HashPassword("password1")
 	require.NoError(t, err)
@@ -288,7 +305,7 @@ func TestSessionLoginRejectsBadPassword(t *testing.T) {
 }
 
 func TestSessionLoginRejectsUnknownUser(t *testing.T) {
-	svc := sessions.NewService(newFakePlayerRepo(), newFakeFriendshipRepo(), "test-secret")
+	svc := sessions.NewService(newFakePlayerRepo(), newFakeFriendshipRepo(), "test-secret", nil)
 	_, _, err := svc.Login(context.Background(), "nobody@example.com", "password1")
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "invalid")

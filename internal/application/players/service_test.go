@@ -241,7 +241,6 @@ func (r *fakeFriendshipRepo) ListAcceptedEventIDs(_ context.Context, _ int64) ([
 	return nil, nil
 }
 
-
 func TestPlayerCreateValidation(t *testing.T) {
 	repo := newFakePlayerRepo()
 	svc := players.NewService(repo, newFakeFriendshipRepo())
@@ -274,7 +273,7 @@ func TestPlayerCreateSuccessAndDuplicateEmail(t *testing.T) {
 	svc := players.NewService(repo, newFakeFriendshipRepo())
 	ctx := context.Background()
 
-	p, err := svc.Create(ctx, "Golfer", "555-0100", "golfer@example.com", "golfer1", "password1", "password1")
+	p, err := svc.Create(ctx, "Golfer", "", "golfer@example.com", "golfer1", "password1", "password1")
 	require.NoError(t, err)
 	require.NotNil(t, p)
 	assert.Equal(t, "golfer@example.com", p.Email)
